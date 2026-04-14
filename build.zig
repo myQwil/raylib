@@ -65,7 +65,7 @@ pub const emsdk = struct {
         raylib.root_module.addIncludePath(emsdk_dep.path("upstream/emscripten/cache/sysroot/include"));
         wasm.root_module.addIncludePath(emsdk_dep.path("upstream/emscripten/cache/sysroot/include"));
 
-        const emcc_step = zemscripten.emccStep(b, wasm, options);
+        const emcc_step = zemscripten.emccStep(b, &.{}, &.{ wasm }, options);
         emcc_step.dependOn(activate_emsdk_step);
 
         return emcc_step;
@@ -530,6 +530,7 @@ fn addExamples(
             const emcc_flags = emsdk.emccDefaultFlags(b.allocator, .{ .optimize = optimize });
             const emcc_settings = emsdk.emccDefaultSettings(b.allocator, .{ .optimize = optimize });
 
+            const html_filename = b.fmt("{s}.html", .{ wasm.name });
             const install_dir: std.Build.InstallDir = .{ .custom = "htmlout" };
             const emcc_step = emsdk.emccStep(b, raylib, wasm, .{
                 .optimize = optimize,
@@ -538,14 +539,16 @@ fn addExamples(
                 .shell_file_path = b.path("src/shell.html"),
                 .embed_paths = &.{
                     .{
-                        .src_path = b.pathJoin(&.{ module_subpath, "resources" }),
+                        .src_path = .{
+                            .cwd_relative = b.pathJoin(&.{ module_subpath, "resources" })
+                        },
                         .virtual_path = "resources",
                     },
                 },
                 .install_dir = install_dir,
+                .out_file_name = html_filename,
             });
 
-            const html_filename = try std.fmt.allocPrint(b.allocator, "{s}.html", .{wasm.name});
             const emrun_step = emsdk.emrunStep(
                 b,
                 b.getInstallPath(install_dir, html_filename),

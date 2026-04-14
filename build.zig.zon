@@ -12,12 +12,12 @@
             .lazy = true,
         },
         .emsdk = .{
-            .url = "git+https://github.com/emscripten-core/emsdk#4.0.9",
-            .hash = "N-V-__8AAJl1DwBezhYo_VE6f53mPVm00R-Fk28NPW7P14EQ",
+            .url = "git+https://github.com/emscripten-core/emsdk#5.0.0",
+            .hash = "N-V-__8AAFkIEABHCzhWh7s5FZN-DraLYdHuW1kbdwyip82c",
         },
         .zemscripten = .{
-            .url = "git+https://github.com/zig-gamedev/zemscripten#3fa4b778852226c7346bdcc3c1486e875a9a6d02",
-            .hash = "zemscripten-0.2.0-dev-sRlDqApRAACspTbAZnuNKWIzfWzSYgYkb2nWAXZ-tqqt",
+            .url = "git+https://github.com/myQwil/zemscripten?ref=main#fc2fddc61cfdaf3756bd02123f74f976ad6c8e40",
+            .hash = "zemscripten-0.2.0-dev-sRlDqLVQAAA8HzUz1izfdgiQG-DvDjp0cRLnXG-FfkeN",
         },
     },
 
